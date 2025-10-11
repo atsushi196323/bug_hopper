@@ -1,0 +1,20 @@
+<div id="<%= dom_id comment %>" style="background: #f8f9fa; border-left: 3px solid #3498db; padding: 15px; margin: 15px 0; border-radius: 4px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+      <span style="background: #3498db; color: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9em;">
+        <%= comment.user&.email&.first&.upcase || "?" %>
+      </span>
+      <div>
+        <div style="font-weight: 500; color: #2c3e50;">
+          <%= comment.user&.email || "Unknown User" %>
+        </div>
+        <div style="font-size: 0.85em; color: #95a5a6;">
+          <%= time_ago_in_words(comment.created_at) %> ago
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="color: #2c3e50; line-height: 1.5;">
+    <%= simple_format(comment.body) %>
+  </div>
+</div>

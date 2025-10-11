@@ -1,0 +1,23 @@
+<div id="<%= dom_id issue %>" style="background: white; border: 1px solid #e1e8ed; border-radius: 6px; padding: 15px; margin-bottom: 10px;">
+  <div style="display: flex; justify-content: space-between; align-items: start; gap: 15px;">
+    <div style="flex: 1;">
+      <h3 style="margin: 0 0 10px 0; font-size: 1.1em;">
+        <%= issue.title %>
+      </h3>
+      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+        <%= status_badge(issue.status) %>
+        <%= priority_badge(issue.priority) %>
+        <% if issue.labels.any? %>
+          <% issue.labels.each do |label| %>
+            <span style="display: inline-block; background-color: #e0e0e0; color: #333; padding: 2px 8px; border-radius: 10px; font-size: 0.85em;">
+              <%= label.name %>
+            </span>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+    <div style="color: #657786; font-size: 0.9em; white-space: nowrap;">
+      #<%= issue.id %>
+    </div>
+  </div>
+</div>

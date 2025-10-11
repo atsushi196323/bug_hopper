@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Bug Hopper" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav style="background: #2c3e50; color: white; padding: 15px 20px; margin-bottom: 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+        <div style="display: flex; gap: 20px; align-items: center;">
+          <strong style="font-size: 1.2em;">Bug Hopper</strong>
+          <% if user_signed_in? %>
+            <%= link_to "Issues", issues_path, style: "color: white; text-decoration: none; padding: 5px 10px; border-radius: 4px; background: #{current_page?(issues_path) ? 'rgba(255,255,255,0.2)' : 'transparent'};" %>
+            <%= link_to "Labels", labels_path, style: "color: white; text-decoration: none; padding: 5px 10px; border-radius: 4px; background: #{current_page?(labels_path) ? 'rgba(255,255,255,0.2)' : 'transparent'};" %>
+            <%= link_to "New Issue", new_issue_path, style: "color: white; text-decoration: none; padding: 5px 10px; border-radius: 4px; background: #27ae60;" %>
+          <% end %>
+        </div>
+        <% if user_signed_in? %>
+          <div style="display: flex; gap: 15px; align-items: center;">
+            <span style="color: #bdc3c7;"><%= current_user.email %></span>
+            <%= button_to "Logout", destroy_user_session_path, method: :delete, style: "background: #c0392b; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;" %>
+          </div>
+        <% end %>
+      </div>
+    </nav>
+
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+      <%= yield %>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+<p style="color: green"><%= notice %></p>
+
+<div style="background: white; border: 1px solid #e1e8ed; border-radius: 6px; padding: 20px; margin-bottom: 20px;">
+  <h1 style="margin: 0 0 15px 0; font-size: 1.8em;"><%= @issue.title %></h1>
+
+  <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 15px;">
+    <%= status_badge(@issue.status) %>
+    <%= priority_badge(@issue.priority) %>
+    <span style="color: #657786; font-size: 0.9em;">#<%= @issue.id %></span>
+  </div>
+
+  <% if @issue.labels.any? %>
+    <div style="margin-top: 15px;">
+      <strong style="color: #657786; font-size: 0.9em;">Labels:</strong>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+        <% @issue.labels.each do |label| %>
+          <span style="display: inline-block; background-color: #e1e8ed; color: #333; padding: 4px 12px; border-radius: 16px; font-size: 0.9em;">
+            <%= label.name %>
+          </span>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if @issue.images.attached? %>
+  <div style="margin: 20px 0;">
+    <h3>Images</h3>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <% @issue.images.each do |img| %>
+        <%= image_tag img.variant(resize_to_limit: [600, 600]), style: "max-width: 600px; height: auto; border: 1px solid #ddd; border-radius: 4px;" %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<div>
+  <%= link_to "Edit this issue", edit_issue_path(@issue) %> |
+  <%= link_to "Back to issues", issues_path %>
+
+  <%= button_to "Destroy this issue", @issue, method: :delete %>
+</div>
+
+<hr>
+
+<h2>Comments</h2>
+<div id="comments">
+  <% @issue.comments.each do |comment| %>
+    <%= render comment %>
+  <% end %>
+</div>
+
+<h3>Add a comment</h3>
+<div id="new_comment">
+  <%= render "comments/form", comment: Comment.new(issue_id: @issue.id) %>
+</div>

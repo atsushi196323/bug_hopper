@@ -1,0 +1,11 @@
+<h2>New Comment on Your Issue</h2>
+
+<p>Hi <%= @issue_creator.email %>,</p>
+
+<p><strong><%= @commenter.email %></strong> commented on your issue "<%= @issue.title %>":</p>
+
+<blockquote>
+  <%= simple_format(@comment.body) %>
+</blockquote>
+
+<p><a href="<%= issue_url(@issue) %>">View Issue</a></p>

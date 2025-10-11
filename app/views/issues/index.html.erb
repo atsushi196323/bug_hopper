@@ -1,0 +1,57 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Issues" %>
+
+<h1>Issues</h1>
+
+<div style="background: #f5f5f5; padding: 15px; margin-bottom: 20px; border-radius: 4px;">
+  <%= search_form_for @q, url: issues_path, method: :get do |f| %>
+    <div style="display: flex; gap: 10px; align-items: end; flex-wrap: wrap;">
+      <div>
+        <%= f.label :title_cont, "Title" %>
+        <%= f.text_field :title_cont, placeholder: "Search by title...", style: "display: block; margin-top: 5px;" %>
+      </div>
+
+      <div>
+        <%= f.label :status_eq, "Status" %>
+        <%= f.select :status_eq,
+                     options_for_select([["All", ""], ["Open", "open"], ["In Progress", "in_progress"], ["Done", "done"]], params.dig(:q, :status_eq)),
+                     {},
+                     style: "display: block; margin-top: 5px;" %>
+      </div>
+
+      <div>
+        <%= f.label :priority_eq, "Priority" %>
+        <%= f.select :priority_eq,
+                     options_for_select([["All", ""], ["Low", 0], ["Medium", 1], ["High", 2]], params.dig(:q, :priority_eq)),
+                     {},
+                     style: "display: block; margin-top: 5px;" %>
+      </div>
+
+      <div>
+        <%= f.label :labels_name_cont, "Label" %>
+        <%= f.text_field :labels_name_cont, placeholder: "Search by label name...", style: "display: block; margin-top: 5px;" %>
+      </div>
+
+      <div>
+        <%= f.submit "Filter", style: "margin-top: 0;" %>
+      </div>
+
+      <% if params[:q].present? %>
+        <div>
+          <%= link_to "Clear", issues_path, style: "display: inline-block; padding: 6px 12px; background: #6c757d; color: white; text-decoration: none; border-radius: 4px;" %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+
+<div id="issues">
+  <% @issues.each do |issue| %>
+    <%= link_to issue, style: "text-decoration: none; color: inherit; display: block;" do %>
+      <%= render issue %>
+    <% end %>
+  <% end %>
+</div>
+
+<%= link_to "New issue", new_issue_path %>

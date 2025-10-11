@@ -1,0 +1,47 @@
+<%= form_with(model: issue) do |form| %>
+  <% if issue.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(issue.errors.count, "error") %> prohibited this issue from being saved:</h2>
+
+      <ul>
+        <% issue.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :title, style: "display: block" %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :status, style: "display: block" %>
+    <%= form.select :status, Issue.statuses.keys.map { |s| [s.humanize, s] }, {}, style: "display: block; margin-top: 5px; padding: 5px;" %>
+  </div>
+
+  <div>
+    <%= form.label :priority, style: "display: block" %>
+    <%= form.select :priority, Issue.priorities.keys.map { |p| [p.humanize, p] }, {}, style: "display: block; margin-top: 5px; padding: 5px;" %>
+  </div>
+
+  <div>
+    <%= form.label :labels, style: "display: block" %>
+    <%= form.collection_check_boxes :label_ids, Label.all, :id, :name do |b| %>
+      <div>
+        <%= b.check_box %>
+        <%= b.label %>
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <%= form.label :images, style: "display: block" %>
+    <%= form.file_field :images, multiple: true, direct_upload: true %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
