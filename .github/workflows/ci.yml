@@ -23,7 +23,7 @@ jobs:
         run: bin/brakeman --no-pager --output tmp/brakeman-report.json --format json
 
       - name: Upload Brakeman results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         if: always()
         with:
           name: brakeman-results
@@ -62,7 +62,7 @@ jobs:
         run: bin/rubocop -f github -f json -o tmp/rubocop-report.json
 
       - name: Upload Rubocop results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         if: always()
         with:
           name: rubocop-results
@@ -94,7 +94,7 @@ jobs:
         run: bundle exec rspec --format documentation --format RspecJunitFormatter --out tmp/rspec-results.xml
 
       - name: Upload test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         if: always()
         with:
           name: rspec-results
